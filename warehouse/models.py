@@ -1,4 +1,3 @@
-
 from django.db import models
 from django.db.models import Q
 
@@ -63,6 +62,22 @@ class Pallet(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["current_location"],
+                condition=Q(status="STORED"),
+                name="one_stored_pallet_per_location",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    ~Q(status="STORED")
+                    | Q(current_location__isnull=False)
+                ),
+                name="stored_pallet_requires_location",
+            ),
+        ]
 
     def __str__(self):
         return self.pallet_number
