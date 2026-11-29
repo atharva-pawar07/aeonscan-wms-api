@@ -63,10 +63,12 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 # Database: SQLite for local development and evaluation
+SQLITE_PATH = os.environ.get("SQLITE_PATH")
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": SQLITE_PATH if SQLITE_PATH else BASE_DIR / "db.sqlite3",
     }
 }
 
@@ -112,4 +114,5 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
 AUTH_USER_MODEL = "accounts.User"
