@@ -32,7 +32,7 @@ The backend provides JWT authentication, role-based access control, warehouse lo
 
 - Simple JWT
 
-- SQLite for local development and evaluation
+- SQLite for local development; PostgreSQL via DATABASE_URL for hosted deployment
 
 
 
@@ -44,7 +44,7 @@ The backend provides JWT authentication, role-based access control, warehouse lo
 
 - Role-based access for Admin, Auditor and Technician.
 
-- 5 × 5 warehouse layout with one transfer point and 24 storage locations.
+- 5 Ã— 5 warehouse layout with one transfer point and 24 storage locations.
 
 - Pallet loading and unloading operations.
 
@@ -66,47 +66,47 @@ The backend provides JWT authentication, role-based access control, warehouse lo
 
 wms-api/
 
-├── accounts/
+â”œâ”€â”€ accounts/
 
-│   ├── models.py
+â”‚   â”œâ”€â”€ models.py
 
-│   ├── serializers.py
+â”‚   â”œâ”€â”€ serializers.py
 
-│   ├── views.py
+â”‚   â”œâ”€â”€ views.py
 
-│   └── permissions.py
+â”‚   â””â”€â”€ permissions.py
 
-├── config/
+â”œâ”€â”€ config/
 
-│   ├── settings.py
+â”‚   â”œâ”€â”€ settings.py
 
-│   └── urls.py
+â”‚   â””â”€â”€ urls.py
 
-├── dashboard/
+â”œâ”€â”€ dashboard/
 
-├── warehouse/
+â”œâ”€â”€ warehouse/
 
-│   ├── management/
+â”‚   â”œâ”€â”€ management/
 
-│   │   └── commands/
+â”‚   â”‚   â””â”€â”€ commands/
 
-│   │       ├── seed_warehouse.py
+â”‚   â”‚       â”œâ”€â”€ seed_warehouse.py
 
-│   │       └── setup_evaluation.py
+â”‚   â”‚       â””â”€â”€ setup_evaluation.py
 
-│   ├── models.py
+â”‚   â”œâ”€â”€ models.py
 
-│   ├── serializers.py
+â”‚   â”œâ”€â”€ serializers.py
 
-│   └── views.py
+â”‚   â””â”€â”€ views.py
 
-├── .env.example
+â”œâ”€â”€ .env.example
 
-├── evaluation.json
+â”œâ”€â”€ evaluation.json
 
-├── manage.py
+â”œâ”€â”€ manage.py
 
-└── requirements.txt
+â””â”€â”€ requirements.txt
 
 ```
 
@@ -260,7 +260,7 @@ The evaluation setup command reads these environment variables:
 
 
 
-All six variables must be provided. Passwords must be 12–128 characters and contain no whitespace.
+All six variables must be provided. Passwords must be 12â€“128 characters and contain no whitespace.
 
 
 
@@ -504,7 +504,7 @@ python manage.py migrate --noinput
 
 
 
-The current backend configuration uses SQLite for local development and evaluation. A hosted deployment requiring persistent relational storage needs a persistent database configuration and corresponding deployment environment variables.
+The current backend configuration uses SQLite for local development; PostgreSQL via DATABASE_URL for hosted deployment. A hosted deployment requiring persistent relational storage needs a persistent database configuration and corresponding deployment environment variables.
 
 
 
